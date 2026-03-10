@@ -1,3 +1,12 @@
 spring:
   application:
     name: Fitness App
+
+server:
+  port: 8070
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /api-docs
