@@ -1,0 +1,50 @@
+name: workout-tracker
+services:
+  # frontend:
+  #   build: ./frontend
+  #   networks:
+  #     - client-side
+  #   ports: 5000:5000
+  #   environment:
+  #     - name=value
+  #   container_name: frontend
+
+
+  backend:
+    container_name: restapi
+    build: 
+      context: ./restapi/fitness-app
+      dockerfile: Dockerfile.dev
+    command: mvn spring-boot:run
+    depends_on:
+      - postgres_db
+    environment:
+      DB_URL: jdbc:postgresql://postgres_db:5432/fitness_db
+      DB_USERNAME: test
+      DB_PASSWORD: test
+    ports:
+      - 8070:8070
+    volumes:
+      - ./restapi/fitness-app:/app
+      - maven_cache:/root/.m2
+
+
+  postgres_db:
+    image: postgres:18
+    container_name: fitness_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: fitness_db
+    ports:
+      - 5432:5432
+    volumes:
+      - ./DBfiles/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - database:/var/lib/postgresql
+
+
+
+volumes:
+  database:
+  maven_cache:

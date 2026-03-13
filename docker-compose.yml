@@ -10,11 +10,19 @@ services:
   #   container_name: frontend
 
 
-  # backend:
-  #   container_name: restapi
-  #   build: ./restapi
-  #   ports:
-  #     - 8080:8080
+  backend:
+    container_name: restapi
+    build: 
+      context: ./restapi/fitness-app
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres_db
+    environment:
+      DB_URL: jdbc:postgresql://postgres_db:5432/fitness_db
+      DB_USERNAME: test
+      DB_PASSWORD: test
+    ports:
+      - 8070:8070
 
 
   postgres_db:
@@ -29,6 +37,7 @@ services:
       - 5432:5432
     volumes:
       - database:/var/lib/postgresql
+      - ./DBfiles/schema.sql:/docker-entrypoint-initdb.d/schema.sql
 
 
 
